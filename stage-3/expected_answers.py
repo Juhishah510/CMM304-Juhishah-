@@ -43,8 +43,8 @@ def main():
     show("CQ6 jobs per employer",
          [f"{e}: {' '.join(ids)}" for e, ids in sorted(by_employer.items())])
 
-    show("CQ7 jobs paying more than 11.30",
-         [j["id"] for j in jobs if j["pay"] > 11.30])
+    show("CQ7 jobs paying more than 11.40",
+         [j["id"] for j in jobs if j["pay"] > 11.40])
 
     types_per_skill = defaultdict(set)
     for j in jobs:
