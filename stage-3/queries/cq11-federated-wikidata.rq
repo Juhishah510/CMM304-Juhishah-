@@ -6,9 +6,9 @@ PREFIX schema: <http://schema.org/>
 
 SELECT ?jobType ?wikidataItem ?externalDescription WHERE {
   VALUES (?jobType ?wikidataItem) {
-    (sj:Barista wd:Q108437)
-    (sj:Waiter wd:Q207471)
-    (sj:DeliveryDriver wd:Q15978716)
+    (sj:Barista wd:Q178816)
+    (sj:Waiter wd:Q157195)
+    (sj:DeliveryDriver wd:Q2961574)
   }
   SERVICE <https://query.wikidata.org/sparql> {
     ?wikidataItem schema:description ?externalDescription .
