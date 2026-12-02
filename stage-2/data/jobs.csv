@@ -9,4 +9,3 @@ WAI01,Waiter,Waiter,HarbourKitchen,EveningSchedule,Communication;CustomerService
 WAI02,Waiter (Weekend),Waiter,BrewHouseCafe,WeekendSchedule,Communication;CustomerService;Teamwork,11.3,10,FALSE,Edinburgh
 DEL01,Delivery Driver,DeliveryDriver,HarbourKitchen,FlexibleSchedule,TimeManagement;ProblemSolving,12.5,20,TRUE,Aberdeen
 DEL02,Delivery Rider,DeliveryDriver,NorthernThreads,FlexibleSchedule,TimeManagement;ProblemSolving;PhysicalStamina,12,15,FALSE,Dundee
-JOB01,Test Job,Barista,BrewHouseCafe,WeekendSchedule,Communication,11.50,10,false,Aberdeen
