@@ -1,430 +1,500 @@
-@prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix esco: <http://data.europa.eu/esco/model#> .
+@prefix : <http://example.org/studentjobs#> .
+@prefix sj: <http://example.org/studentjobs#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix schema: <https://schema.org/> .
-@prefix sj: <http://example.org/studentjobs#> .
-@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <https://schema.org/> .
+@prefix esco: <http://data.europa.eu/esco/model#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@base <http://example.org/studentjobs> .
 
-<http://example.org/studentjobs> a owl:Ontology ;
-    dcterms:created "2026-10-21"^^xsd:date ;
-    dcterms:creator "Juhi Shah (2617188)" ;
-    dcterms:description "Part-time jobs for students across Scotland, including skills, employers, schedules and locations."@en ;
-    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dcterms:title "Student Part-Time Jobs Ontology"@en ;
-    owl:versionInfo "0.1" .
+<http://example.org/studentjobs> rdf:type owl:Ontology ;
+                                  dcterms:created "2026-10-21"^^xsd:date ;
+                                  dcterms:creator "Juhi Shah (2617188)" ;
+                                  dcterms:description "Part-time jobs for students across Scotland, including skills, employers, schedules and locations."@en ;
+                                  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+                                  dcterms:title "Student Part-Time Jobs Ontology"@en ;
+                                  owl:versionInfo "0.1" .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://purl.org/dc/terms/created
+dcterms:created rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/creator
+dcterms:creator rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/description
+dcterms:description rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/license
+dcterms:license rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/title
+dcterms:title rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2004/02/skos/core#closeMatch
+skos:closeMatch rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2004/02/skos/core#exactMatch
+skos:exactMatch rdf:type owl:AnnotationProperty .
+
+
+#################################################################
+#    Datatypes
+#################################################################
+
+###  http://www.w3.org/2001/XMLSchema#date
+xsd:date rdf:type rdfs:Datatype .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://example.org/studentjobs#hasSchedule
+sj:hasSchedule rdf:type owl:ObjectProperty ;
+               rdfs:domain sj:Job ;
+               rdfs:range sj:WorkSchedule ;
+               rdfs:comment "When the job is worked."@en ;
+               rdfs:label "has schedule"@en .
+
+
+###  http://example.org/studentjobs#locatedIn
+sj:locatedIn rdf:type owl:ObjectProperty ;
+             rdfs:subPropertyOf schema:jobLocation ;
+             rdfs:domain sj:Job ;
+             rdfs:range sj:Location ;
+             rdfs:comment "The Scottish town or city where a vacancy is based."@en ;
+             rdfs:label "located in"@en ;
+             skos:closeMatch schema:jobLocation .
+
+
+###  http://example.org/studentjobs#offeredBy
+sj:offeredBy rdf:type owl:ObjectProperty ;
+             rdfs:subPropertyOf schema:hiringOrganization ;
+             owl:inverseOf sj:offers ;
+             rdf:type owl:FunctionalProperty ;
+             rdfs:domain sj:Job ;
+             rdfs:range sj:Employer ;
+             rdfs:comment "The employer that offers the job."@en ;
+             rdfs:label "offered by"@en ;
+             skos:closeMatch schema:hiringOrganization .
+
+
+###  http://example.org/studentjobs#offers
+sj:offers rdf:type owl:ObjectProperty ;
+          rdfs:domain sj:Employer ;
+          rdfs:range sj:Job ;
+          rdfs:comment "A job this employer offers."@en ;
+          rdfs:label "offers"@en .
+
+
+###  http://example.org/studentjobs#requiresSkill
+sj:requiresSkill rdf:type owl:ObjectProperty ;
+                 rdfs:domain sj:Job ;
+                 rdfs:range sj:Skill ;
+                 rdfs:comment "The job demands this skill."@en ;
+                 rdfs:label "requires skill"@en .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://example.org/studentjobs#hourlyPay
+sj:hourlyPay rdf:type owl:DatatypeProperty ,
+                      owl:FunctionalProperty ;
+             rdfs:subPropertyOf schema:baseSalary ;
+             rdfs:domain sj:Job ;
+             rdfs:range xsd:decimal ;
+             rdfs:comment "Pay in pounds per hour."@en ;
+             rdfs:label "hourly pay"@en ;
+             rdfs:seeAlso schema:baseSalary ;
+             skos:closeMatch schema:baseSalary .
+
+
+###  http://example.org/studentjobs#hoursPerWeek
+sj:hoursPerWeek rdf:type owl:DatatypeProperty ,
+                         owl:FunctionalProperty ;
+                rdfs:domain sj:Job ;
+                rdfs:range xsd:integer ;
+                rdfs:comment "Typical weekly working hours."@en ;
+                rdfs:label "hours per week"@en .
+
+
+###  http://example.org/studentjobs#jobTitle
+sj:jobTitle rdf:type owl:DatatypeProperty ;
+            rdfs:subPropertyOf schema:title ;
+            rdfs:domain sj:Job ;
+            rdfs:range xsd:string ;
+            rdfs:comment "The advertised title of the job."@en ;
+            rdfs:label "job title"@en ;
+            rdfs:seeAlso schema:title ;
+            skos:closeMatch schema:title .
+
+
+###  http://example.org/studentjobs#requiresExperience
+sj:requiresExperience rdf:type owl:DatatypeProperty ,
+                               owl:FunctionalProperty ;
+                      rdfs:domain sj:Job ;
+                      rdfs:range xsd:boolean ;
+                      rdfs:comment "True if prior experience is needed."@en ;
+                      rdfs:label "requires experience"@en .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://example.org/studentjobs#Barista
+sj:Barista rdf:type owl:Class ;
+           rdfs:subClassOf sj:Job ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty sj:requiresSkill ;
+                             owl:hasValue sj:Communication
+                           ] ;
+           rdfs:comment "A job preparing and serving coffee and drinks."@en ;
+           rdfs:label "Barista"@en .
+
+
+###  http://example.org/studentjobs#DeliveryDriver
+sj:DeliveryDriver rdf:type owl:Class ;
+                  rdfs:subClassOf sj:Job ;
+                  rdfs:comment "A job delivering goods or food to customers."@en ;
+                  rdfs:label "Delivery driver"@en .
+
+
+###  http://example.org/studentjobs#Employer
+sj:Employer rdf:type owl:Class ;
+            rdfs:subClassOf schema:Organization ;
+            rdfs:comment "An organisation that offers jobs."@en ,
+                         "Conceptually aligned with schema:Organization."@en ;
+            rdfs:label "Employer"@en ;
+            rdfs:seeAlso schema:Organization ;
+            skos:closeMatch schema:Organization .
+
+
+###  http://example.org/studentjobs#Job
+sj:Job rdf:type owl:Class ;
+       rdfs:subClassOf schema:JobPosting ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty sj:requiresSkill ;
+                         owl:minCardinality "1"^^xsd:nonNegativeInteger
+                       ] ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty sj:offeredBy ;
+                         owl:cardinality "1"^^xsd:nonNegativeInteger
+                       ] ;
+       rdfs:comment "A paid part-time vacancy offered by an employer."@en ,
+                    "Conceptually aligned with schema:JobPosting for recruitment interoperability."@en ;
+       rdfs:label "Job"@en ;
+       rdfs:seeAlso schema:JobPosting ;
+       skos:closeMatch schema:JobPosting .
+
+
+###  http://example.org/studentjobs#KitchenAssistant
+sj:KitchenAssistant rdf:type owl:Class ;
+                    rdfs:subClassOf sj:Job ;
+                    rdfs:comment "A job helping with food preparation and cleaning in a kitchen."@en ;
+                    rdfs:label "Kitchen assistant"@en .
+
+
+###  http://example.org/studentjobs#Location
+sj:Location rdf:type owl:Class ;
+            rdfs:subClassOf schema:Place ;
+            rdfs:comment "A Scottish town or city where a vacancy is based."@en ,
+                         "Conceptually aligned with schema:Place."@en ;
+            rdfs:label "Location"@en ;
+            rdfs:seeAlso schema:Place ;
+            skos:closeMatch schema:Place .
+
+
+###  http://example.org/studentjobs#MultiSkillJob
+sj:MultiSkillJob rdf:type owl:Class ;
+                 owl:equivalentClass [ owl:intersectionOf ( sj:Job
+                                                            [ rdf:type owl:Restriction ;
+                                                              owl:onProperty sj:requiresSkill ;
+                                                              owl:minCardinality "2"^^xsd:nonNegativeInteger
+                                                            ]
+                                                          ) ;
+                                       rdf:type owl:Class
+                                     ] ;
+                 rdfs:comment "A job that requires at least two skills."@en ;
+                 rdfs:label "Multi-skill job"@en .
+
+
+###  http://example.org/studentjobs#RetailAssistant
+sj:RetailAssistant rdf:type owl:Class ;
+                   rdfs:subClassOf sj:Job ;
+                   rdfs:comment "A job serving customers and handling stock and tills in a shop."@en ;
+                   rdfs:label "Retail assistant"@en .
+
+
+###  http://example.org/studentjobs#Skill
+sj:Skill rdf:type owl:Class ;
+         rdfs:subClassOf esco:Skill ;
+         rdfs:comment "A competence a person needs to do a job well."@en ,
+                      "Conceptually aligned with European Skills, Competences, Qualifications and Occupations (ESCO) Skill concept."@en ;
+         rdfs:label "Skill"@en ;
+         rdfs:seeAlso esco:Skill ;
+         skos:closeMatch esco:Skill .
+
+
+###  http://example.org/studentjobs#StudentFriendlyJob
+sj:StudentFriendlyJob rdf:type owl:Class ;
+                      owl:equivalentClass [ owl:intersectionOf ( sj:Job
+                                                                 [ rdf:type owl:Restriction ;
+                                                                   owl:onProperty sj:hasSchedule ;
+                                                                   owl:someValuesFrom [ rdf:type owl:Class ;
+                                                                                        owl:oneOf ( sj:EveningSchedule
+                                                                                                    sj:FlexibleSchedule
+                                                                                                    sj:WeekendSchedule
+                                                                                                  )
+                                                                                      ]
+                                                                 ]
+                                                                 [ rdf:type owl:Restriction ;
+                                                                   owl:onProperty sj:requiresExperience ;
+                                                                   owl:hasValue "false"^^xsd:boolean
+                                                                 ]
+                                                               ) ;
+                                            rdf:type owl:Class
+                                          ] ;
+                      rdfs:comment "A job with an evening, weekend or flexible schedule that needs no prior experience."@en ;
+                      rdfs:label "Student-friendly job"@en .
+
+
+###  http://example.org/studentjobs#Waiter
+sj:Waiter rdf:type owl:Class ;
+          rdfs:subClassOf sj:Job ;
+          rdfs:comment "A job taking orders and serving food and drink to customers."@en ;
+          rdfs:label "Waiter"@en .
+
+
+###  http://example.org/studentjobs#WeekendJob
+sj:WeekendJob rdf:type owl:Class ;
+              owl:equivalentClass [ owl:intersectionOf ( sj:Job
+                                                         [ rdf:type owl:Restriction ;
+                                                           owl:onProperty sj:hasSchedule ;
+                                                           owl:hasValue sj:WeekendSchedule
+                                                         ]
+                                                       ) ;
+                                    rdf:type owl:Class
+                                  ] ;
+              rdfs:comment "A job whose schedule is the weekend schedule."@en ;
+              rdfs:label "Weekend job"@en .
+
+
+###  http://example.org/studentjobs#WorkSchedule
+sj:WorkSchedule rdf:type owl:Class ;
+                rdfs:comment "A recurring pattern of working times."@en ;
+                rdfs:label "Work schedule"@en .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://example.org/studentjobs#Communication
+sj:Communication rdf:type owl:NamedIndividual .
+
+
+###  http://example.org/studentjobs#EveningSchedule
+sj:EveningSchedule rdf:type owl:NamedIndividual .
+
+
+###  http://example.org/studentjobs#FlexibleSchedule
+sj:FlexibleSchedule rdf:type owl:NamedIndividual .
+
+
+###  http://example.org/studentjobs#WeekendSchedule
+sj:WeekendSchedule rdf:type owl:NamedIndividual .
+
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( sj:Barista
+                sj:DeliveryDriver
+                sj:KitchenAssistant
+                sj:RetailAssistant
+                sj:Waiter
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( sj:Employer
+                sj:Job
+                sj:Location
+                sj:Skill
+                sj:WorkSchedule
+              )
+] .
+
+
+#################################################################
+#    External Ontology Alignments (Schema.org & ESCO)
+#################################################################
+
+schema:JobPosting rdf:type owl:Class ;
+                  rdfs:label "schema:JobPosting"@en .
+
+schema:Organization rdf:type owl:Class ;
+                    rdfs:label "schema:Organization"@en .
+
+schema:Place rdf:type owl:Class ;
+             rdfs:label "schema:Place"@en .
+
+esco:Skill rdf:type owl:Class ;
+           rdfs:label "esco:Skill"@en .
+
+schema:jobLocation rdf:type owl:ObjectProperty .
+
+schema:hiringOrganization rdf:type owl:ObjectProperty .
+
+schema:baseSalary rdf:type owl:DatatypeProperty .
+
+schema:title rdf:type owl:DatatypeProperty .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi
+
+# Populated knowledge graph (generated from stage-2/data/jobs.csv)
+sj:Communication a sj:Skill ; rdfs:label "Communication"@en .
+sj:Teamwork a sj:Skill ; rdfs:label "Teamwork"@en .
+sj:TimeManagement a sj:Skill ; rdfs:label "Time management"@en .
+sj:CustomerService a sj:Skill ; rdfs:label "Customer service"@en .
+sj:CashHandling a sj:Skill ; rdfs:label "Cash handling"@en .
+sj:FoodHygiene a sj:Skill ; rdfs:label "Food hygiene"@en .
+sj:Multitasking a sj:Skill ; rdfs:label "Multitasking"@en .
+sj:ProblemSolving a sj:Skill ; rdfs:label "Problem solving"@en .
+sj:PhysicalStamina a sj:Skill ; rdfs:label "Physical stamina"@en .
+sj:Numeracy a sj:Skill ; rdfs:label "Numeracy"@en .
+sj:EveningSchedule a sj:WorkSchedule ; rdfs:label "Evening schedule"@en .
+sj:WeekendSchedule a sj:WorkSchedule ; rdfs:label "Weekend schedule"@en .
+sj:FlexibleSchedule a sj:WorkSchedule ; rdfs:label "Flexible schedule"@en .
+sj:BrewHouseCafe a sj:Employer ; rdfs:label "BrewHouse Cafe"@en .
+sj:NorthernThreads a sj:Employer ; rdfs:label "Northern Threads"@en .
+sj:HarbourKitchen a sj:Employer ; rdfs:label "Harbour Kitchen"@en .
+sj:Aberdeen a sj:Location ; rdfs:label "Aberdeen, Scotland"@en .
+sj:Dundee a sj:Location ; rdfs:label "Dundee, Scotland"@en .
+sj:Glasgow a sj:Location ; rdfs:label "Glasgow, Scotland"@en .
+sj:Edinburgh a sj:Location ; rdfs:label "Edinburgh, Scotland"@en .
+[] a owl:AllDifferent ; owl:distinctMembers ( sj:Communication sj:Teamwork sj:TimeManagement sj:CustomerService sj:CashHandling sj:FoodHygiene sj:Multitasking sj:ProblemSolving sj:PhysicalStamina sj:Numeracy ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( sj:EveningSchedule sj:WeekendSchedule sj:FlexibleSchedule ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( sj:BrewHouseCafe sj:NorthernThreads sj:HarbourKitchen ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( sj:Aberdeen sj:Dundee sj:Glasgow sj:Edinburgh ) .
 
 sj:BAR01 a sj:Barista ;
-    sj:hasSchedule sj:WeekendSchedule ;
-    sj:hourlyPay 11.5 ;
-    sj:hoursPerWeek 12 ;
     sj:jobTitle "Barista" ;
-    sj:locatedIn sj:Aberdeen ;
     sj:offeredBy sj:BrewHouseCafe ;
-    sj:requiresExperience false ;
-    sj:requiresSkill sj:Communication,
-        sj:CustomerService,
-        sj:Teamwork .
+    sj:hasSchedule sj:WeekendSchedule ;
+    sj:locatedIn sj:Aberdeen ;
+    sj:requiresSkill sj:Communication , sj:Teamwork , sj:CustomerService ;
+    sj:hourlyPay "11.5"^^xsd:decimal ;
+    sj:hoursPerWeek "12"^^xsd:integer ;
+    sj:requiresExperience "false"^^xsd:boolean .
 
 sj:BAR02 a sj:Barista ;
-    sj:hasSchedule sj:EveningSchedule ;
-    sj:hourlyPay 11.5 ;
-    sj:hoursPerWeek 10 ;
     sj:jobTitle "Barista (Evening)" ;
-    sj:locatedIn sj:Dundee ;
     sj:offeredBy sj:BrewHouseCafe ;
-    sj:requiresExperience false ;
-    sj:requiresSkill sj:Communication,
-        sj:Multitasking,
-        sj:TimeManagement .
-
-sj:DEL01 a sj:DeliveryDriver ;
-    sj:hasSchedule sj:FlexibleSchedule ;
-    sj:hourlyPay 12.5 ;
-    sj:hoursPerWeek 20 ;
-    sj:jobTitle "Delivery Driver" ;
-    sj:locatedIn sj:Aberdeen ;
-    sj:offeredBy sj:HarbourKitchen ;
-    sj:requiresExperience true ;
-    sj:requiresSkill sj:ProblemSolving,
-        sj:TimeManagement .
-
-sj:DEL02 a sj:DeliveryDriver ;
-    sj:hasSchedule sj:FlexibleSchedule ;
-    sj:hourlyPay 12.0 ;
-    sj:hoursPerWeek 15 ;
-    sj:jobTitle "Delivery Rider" ;
-    sj:locatedIn sj:Dundee ;
-    sj:offeredBy sj:NorthernThreads ;
-    sj:requiresExperience false ;
-    sj:requiresSkill sj:PhysicalStamina,
-        sj:ProblemSolving,
-        sj:TimeManagement .
-
-sj:JOB01 a sj:Barista ;
-    sj:hasSchedule sj:WeekendSchedule ;
-    sj:hourlyPay 11.50 ;
-    sj:hoursPerWeek 10 ;
-    sj:jobTitle "Test Job" ;
-    sj:locatedIn sj:Aberdeen ;
-    sj:offeredBy sj:BrewHouseCafe ;
-    sj:requiresExperience false ;
-    sj:requiresSkill sj:Communication .
-
-sj:KIT01 a sj:KitchenAssistant ;
     sj:hasSchedule sj:EveningSchedule ;
-    sj:hourlyPay 11.0 ;
-    sj:hoursPerWeek 15 ;
-    sj:jobTitle "Kitchen Assistant" ;
-    sj:locatedIn sj:Aberdeen ;
-    sj:offeredBy sj:HarbourKitchen ;
-    sj:requiresExperience false ;
-    sj:requiresSkill sj:FoodHygiene,
-        sj:PhysicalStamina,
-        sj:Teamwork .
-
-sj:KIT02 a sj:KitchenAssistant ;
-    sj:hasSchedule sj:WeekendSchedule ;
-    sj:hourlyPay 11.0 ;
-    sj:hoursPerWeek 12 ;
-    sj:jobTitle "Kitchen Assistant (Weekend)" ;
     sj:locatedIn sj:Dundee ;
-    sj:offeredBy sj:HarbourKitchen ;
-    sj:requiresExperience false ;
-    sj:requiresSkill sj:FoodHygiene .
-
-sj:MultiSkillJob a owl:Class ;
-    rdfs:label "Multi-skill job"@en ;
-    rdfs:comment "A job that requires at least two skills."@en ;
-    owl:equivalentClass [ a owl:Class ;
-            owl:intersectionOf ( sj:Job [ a owl:Restriction ;
-                        owl:minCardinality "2"^^xsd:nonNegativeInteger ;
-                        owl:onProperty sj:requiresSkill ] ) ] .
+    sj:requiresSkill sj:Communication , sj:TimeManagement , sj:Multitasking ;
+    sj:hourlyPay "11.5"^^xsd:decimal ;
+    sj:hoursPerWeek "10"^^xsd:integer ;
+    sj:requiresExperience "false"^^xsd:boolean .
 
 sj:RET01 a sj:RetailAssistant ;
-    sj:hasSchedule sj:WeekendSchedule ;
-    sj:hourlyPay 11.2 ;
-    sj:hoursPerWeek 14 ;
     sj:jobTitle "Retail Assistant" ;
-    sj:locatedIn sj:Glasgow ;
     sj:offeredBy sj:NorthernThreads ;
-    sj:requiresExperience false ;
-    sj:requiresSkill sj:CashHandling,
-        sj:Communication,
-        sj:CustomerService .
+    sj:hasSchedule sj:WeekendSchedule ;
+    sj:locatedIn sj:Glasgow ;
+    sj:requiresSkill sj:Communication , sj:CashHandling , sj:CustomerService ;
+    sj:hourlyPay "11.2"^^xsd:decimal ;
+    sj:hoursPerWeek "14"^^xsd:integer ;
+    sj:requiresExperience "false"^^xsd:boolean .
 
 sj:RET02 a sj:RetailAssistant ;
-    sj:hasSchedule sj:FlexibleSchedule ;
-    sj:hourlyPay 11.2 ;
-    sj:hoursPerWeek 16 ;
     sj:jobTitle "Retail Assistant (Flexible)" ;
-    sj:locatedIn sj:Edinburgh ;
     sj:offeredBy sj:NorthernThreads ;
-    sj:requiresExperience true ;
-    sj:requiresSkill sj:CashHandling,
-        sj:Communication,
-        sj:Numeracy .
+    sj:hasSchedule sj:FlexibleSchedule ;
+    sj:locatedIn sj:Edinburgh ;
+    sj:requiresSkill sj:Communication , sj:Numeracy , sj:CashHandling ;
+    sj:hourlyPay "11.2"^^xsd:decimal ;
+    sj:hoursPerWeek "16"^^xsd:integer ;
+    sj:requiresExperience "true"^^xsd:boolean .
 
-sj:StudentFriendlyJob a owl:Class ;
-    rdfs:label "Student-friendly job"@en ;
-    rdfs:comment "A job with an evening, weekend or flexible schedule that needs no prior experience."@en ;
-    owl:equivalentClass [ a owl:Class ;
-            owl:intersectionOf ( sj:Job [ a owl:Restriction ;
-                        owl:onProperty sj:hasSchedule ;
-                        owl:someValuesFrom [ a owl:Class ;
-                                owl:oneOf ( sj:EveningSchedule sj:FlexibleSchedule sj:WeekendSchedule ) ] ] [ a owl:Restriction ;
-                        owl:hasValue false ;
-                        owl:onProperty sj:requiresExperience ] ) ] .
+sj:KIT01 a sj:KitchenAssistant ;
+    sj:jobTitle "Kitchen Assistant" ;
+    sj:offeredBy sj:HarbourKitchen ;
+    sj:hasSchedule sj:EveningSchedule ;
+    sj:locatedIn sj:Aberdeen ;
+    sj:requiresSkill sj:Teamwork , sj:FoodHygiene , sj:PhysicalStamina ;
+    sj:hourlyPay "11"^^xsd:decimal ;
+    sj:hoursPerWeek "15"^^xsd:integer ;
+    sj:requiresExperience "false"^^xsd:boolean .
+
+sj:KIT02 a sj:KitchenAssistant ;
+    sj:jobTitle "Kitchen Assistant (Weekend)" ;
+    sj:offeredBy sj:HarbourKitchen ;
+    sj:hasSchedule sj:WeekendSchedule ;
+    sj:locatedIn sj:Dundee ;
+    sj:requiresSkill sj:FoodHygiene ;
+    sj:hourlyPay "11"^^xsd:decimal ;
+    sj:hoursPerWeek "12"^^xsd:integer ;
+    sj:requiresExperience "false"^^xsd:boolean .
 
 sj:WAI01 a sj:Waiter ;
-    sj:hasSchedule sj:EveningSchedule ;
-    sj:hourlyPay 11.3 ;
-    sj:hoursPerWeek 16 ;
     sj:jobTitle "Waiter" ;
-    sj:locatedIn sj:Glasgow ;
     sj:offeredBy sj:HarbourKitchen ;
-    sj:requiresExperience true ;
-    sj:requiresSkill sj:Communication,
-        sj:CustomerService,
-        sj:Multitasking,
-        sj:TimeManagement .
+    sj:hasSchedule sj:EveningSchedule ;
+    sj:locatedIn sj:Glasgow ;
+    sj:requiresSkill sj:Communication , sj:CustomerService , sj:Multitasking , sj:TimeManagement ;
+    sj:hourlyPay "11.3"^^xsd:decimal ;
+    sj:hoursPerWeek "16"^^xsd:integer ;
+    sj:requiresExperience "true"^^xsd:boolean .
 
 sj:WAI02 a sj:Waiter ;
-    sj:hasSchedule sj:WeekendSchedule ;
-    sj:hourlyPay 11.3 ;
-    sj:hoursPerWeek 10 ;
     sj:jobTitle "Waiter (Weekend)" ;
-    sj:locatedIn sj:Edinburgh ;
     sj:offeredBy sj:BrewHouseCafe ;
-    sj:requiresExperience false ;
-    sj:requiresSkill sj:Communication,
-        sj:CustomerService,
-        sj:Teamwork .
+    sj:hasSchedule sj:WeekendSchedule ;
+    sj:locatedIn sj:Edinburgh ;
+    sj:requiresSkill sj:Communication , sj:CustomerService , sj:Teamwork ;
+    sj:hourlyPay "11.3"^^xsd:decimal ;
+    sj:hoursPerWeek "10"^^xsd:integer ;
+    sj:requiresExperience "false"^^xsd:boolean .
 
-sj:WeekendJob a owl:Class ;
-    rdfs:label "Weekend job"@en ;
-    rdfs:comment "A job whose schedule is the weekend schedule."@en ;
-    owl:equivalentClass [ a owl:Class ;
-            owl:intersectionOf ( sj:Job [ a owl:Restriction ;
-                        owl:hasValue sj:WeekendSchedule ;
-                        owl:onProperty sj:hasSchedule ] ) ] .
+sj:DEL01 a sj:DeliveryDriver ;
+    sj:jobTitle "Delivery Driver" ;
+    sj:offeredBy sj:HarbourKitchen ;
+    sj:hasSchedule sj:FlexibleSchedule ;
+    sj:locatedIn sj:Aberdeen ;
+    sj:requiresSkill sj:TimeManagement , sj:ProblemSolving ;
+    sj:hourlyPay "12.5"^^xsd:decimal ;
+    sj:hoursPerWeek "20"^^xsd:integer ;
+    sj:requiresExperience "true"^^xsd:boolean .
 
-sj:hourlyPay a owl:DatatypeProperty,
-        owl:FunctionalProperty ;
-    rdfs:label "hourly pay"@en ;
-    rdfs:comment "Pay in pounds per hour."@en ;
-    rdfs:domain sj:Job ;
-    rdfs:range xsd:decimal ;
-    rdfs:seeAlso schema:baseSalary ;
-    rdfs:subPropertyOf schema:baseSalary ;
-    skos:closeMatch schema:baseSalary .
-
-sj:hoursPerWeek a owl:DatatypeProperty,
-        owl:FunctionalProperty ;
-    rdfs:label "hours per week"@en ;
-    rdfs:comment "Typical weekly working hours."@en ;
-    rdfs:domain sj:Job ;
-    rdfs:range xsd:integer .
-
-sj:jobTitle a owl:DatatypeProperty ;
-    rdfs:label "job title"@en ;
-    rdfs:comment "The advertised title of the job."@en ;
-    rdfs:domain sj:Job ;
-    rdfs:range xsd:string ;
-    rdfs:seeAlso schema:title ;
-    rdfs:subPropertyOf schema:title ;
-    skos:closeMatch schema:title .
-
-sj:locatedIn a owl:ObjectProperty ;
-    rdfs:label "located in"@en ;
-    rdfs:comment "The Scottish town or city where a vacancy is based."@en ;
-    rdfs:domain sj:Job ;
-    rdfs:range sj:Location ;
-    rdfs:subPropertyOf schema:jobLocation ;
-    skos:closeMatch schema:jobLocation .
-
-dcterms:created a owl:AnnotationProperty .
-
-dcterms:creator a owl:AnnotationProperty .
-
-dcterms:description a owl:AnnotationProperty .
-
-dcterms:license a owl:AnnotationProperty .
-
-dcterms:title a owl:AnnotationProperty .
-
-xsd:date a rdfs:Datatype .
-
-skos:closeMatch a owl:AnnotationProperty .
-
-skos:exactMatch a owl:AnnotationProperty .
-
-sj:offeredBy a owl:FunctionalProperty,
-        owl:ObjectProperty ;
-    rdfs:label "offered by"@en ;
-    rdfs:comment "The employer that offers the job."@en ;
-    rdfs:domain sj:Job ;
-    rdfs:range sj:Employer ;
-    rdfs:subPropertyOf schema:hiringOrganization ;
-    owl:inverseOf sj:offers ;
-    skos:closeMatch schema:hiringOrganization .
-
-sj:offers a owl:ObjectProperty ;
-    rdfs:label "offers"@en ;
-    rdfs:comment "A job this employer offers."@en ;
-    rdfs:domain sj:Employer ;
-    rdfs:range sj:Job .
-
-sj:requiresExperience a owl:DatatypeProperty,
-        owl:FunctionalProperty ;
-    rdfs:label "requires experience"@en ;
-    rdfs:comment "True if prior experience is needed."@en ;
-    rdfs:domain sj:Job ;
-    rdfs:range xsd:boolean .
-
-sj:Numeracy a sj:Skill ;
-    rdfs:label "Numeracy"@en .
-
-sj:hasSchedule a owl:ObjectProperty ;
-    rdfs:label "has schedule"@en ;
-    rdfs:comment "When the job is worked."@en ;
-    rdfs:domain sj:Job ;
-    rdfs:range sj:WorkSchedule .
-
-schema:hiringOrganization a owl:ObjectProperty .
-
-schema:jobLocation a owl:ObjectProperty .
-
-esco:Skill a owl:Class ;
-    rdfs:label "esco:Skill"@en .
-
-sj:CashHandling a sj:Skill ;
-    rdfs:label "Cash handling"@en .
-
-sj:DeliveryDriver a owl:Class ;
-    rdfs:label "Delivery driver"@en ;
-    rdfs:comment "A job delivering goods or food to customers."@en ;
-    rdfs:subClassOf sj:Job .
-
-sj:Edinburgh a sj:Location ;
-    rdfs:label "Edinburgh, Scotland"@en .
-
-sj:FoodHygiene a sj:Skill ;
-    rdfs:label "Food hygiene"@en .
-
-sj:Glasgow a sj:Location ;
-    rdfs:label "Glasgow, Scotland"@en .
-
-sj:KitchenAssistant a owl:Class ;
-    rdfs:label "Kitchen assistant"@en ;
-    rdfs:comment "A job helping with food preparation and cleaning in a kitchen."@en ;
-    rdfs:subClassOf sj:Job .
-
-sj:Multitasking a sj:Skill ;
-    rdfs:label "Multitasking"@en .
-
-sj:PhysicalStamina a sj:Skill ;
-    rdfs:label "Physical stamina"@en .
-
-sj:ProblemSolving a sj:Skill ;
-    rdfs:label "Problem solving"@en .
-
-sj:RetailAssistant a owl:Class ;
-    rdfs:label "Retail assistant"@en ;
-    rdfs:comment "A job serving customers and handling stock and tills in a shop."@en ;
-    rdfs:subClassOf sj:Job .
-
-sj:Waiter a owl:Class ;
-    rdfs:label "Waiter"@en ;
-    rdfs:comment "A job taking orders and serving food and drink to customers."@en ;
-    rdfs:subClassOf sj:Job .
-
-sj:requiresSkill a owl:ObjectProperty ;
-    rdfs:label "requires skill"@en ;
-    rdfs:comment "The job demands this skill."@en ;
-    rdfs:domain sj:Job ;
-    rdfs:range sj:Skill .
-
-schema:JobPosting a owl:Class ;
-    rdfs:label "schema:JobPosting"@en .
-
-schema:Organization a owl:Class ;
-    rdfs:label "schema:Organization"@en .
-
-schema:Place a owl:Class ;
-    rdfs:label "schema:Place"@en .
-
-schema:baseSalary a owl:DatatypeProperty .
-
-schema:title a owl:DatatypeProperty .
-
-sj:Barista a owl:Class ;
-    rdfs:label "Barista"@en ;
-    rdfs:comment "A job preparing and serving coffee and drinks."@en ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:hasValue sj:Communication ;
-            owl:onProperty sj:requiresSkill ],
-        sj:Job .
-
-sj:Dundee a sj:Location ;
-    rdfs:label "Dundee, Scotland"@en .
-
-sj:NorthernThreads a sj:Employer ;
-    rdfs:label "Northern Threads"@en .
-
-sj:Teamwork a sj:Skill ;
-    rdfs:label "Teamwork"@en .
-
-sj:Aberdeen a sj:Location ;
-    rdfs:label "Aberdeen, Scotland"@en .
-
-sj:BrewHouseCafe a sj:Employer ;
-    rdfs:label "BrewHouse Cafe"@en .
-
-sj:CustomerService a sj:Skill ;
-    rdfs:label "Customer service"@en .
-
-sj:EveningSchedule a sj:WorkSchedule,
-        owl:NamedIndividual ;
-    rdfs:label "Evening schedule"@en .
-
-sj:FlexibleSchedule a sj:WorkSchedule,
-        owl:NamedIndividual ;
-    rdfs:label "Flexible schedule"@en .
-
-sj:HarbourKitchen a sj:Employer ;
-    rdfs:label "Harbour Kitchen"@en .
-
-sj:TimeManagement a sj:Skill ;
-    rdfs:label "Time management"@en .
-
-sj:WorkSchedule a owl:Class ;
-    rdfs:label "Work schedule"@en ;
-    rdfs:comment "A recurring pattern of working times."@en .
-
-sj:Employer a owl:Class ;
-    rdfs:label "Employer"@en ;
-    rdfs:comment "An organisation that offers jobs."@en,
-        "Conceptually aligned with schema:Organization."@en ;
-    rdfs:seeAlso schema:Organization ;
-    rdfs:subClassOf schema:Organization ;
-    skos:closeMatch schema:Organization .
-
-sj:Location a owl:Class ;
-    rdfs:label "Location"@en ;
-    rdfs:comment "A Scottish town or city where a vacancy is based."@en,
-        "Conceptually aligned with schema:Place."@en ;
-    rdfs:seeAlso schema:Place ;
-    rdfs:subClassOf schema:Place ;
-    skos:closeMatch schema:Place .
-
-sj:WeekendSchedule a sj:WorkSchedule,
-        owl:NamedIndividual ;
-    rdfs:label "Weekend schedule"@en .
-
-sj:Communication a sj:Skill,
-        owl:NamedIndividual ;
-    rdfs:label "Communication"@en .
-
-sj:Skill a owl:Class ;
-    rdfs:label "Skill"@en ;
-    rdfs:comment "A competence a person needs to do a job well."@en,
-        "Conceptually aligned with European Skills, Competences, Qualifications and Occupations (ESCO) Skill concept."@en ;
-    rdfs:seeAlso esco:Skill ;
-    rdfs:subClassOf esco:Skill ;
-    skos:closeMatch esco:Skill .
-
-sj:Job a owl:Class ;
-    rdfs:label "Job"@en ;
-    rdfs:comment "A paid part-time vacancy offered by an employer."@en,
-        "Conceptually aligned with schema:JobPosting for recruitment interoperability."@en ;
-    rdfs:seeAlso schema:JobPosting ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty sj:requiresSkill ],
-        [ a owl:Restriction ;
-            owl:cardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty sj:offeredBy ],
-        schema:JobPosting ;
-    skos:closeMatch schema:JobPosting .
-
-[] a owl:AllDisjointClasses ;
-    owl:members ( sj:Barista sj:DeliveryDriver sj:KitchenAssistant sj:RetailAssistant sj:Waiter ) .
-
-[] a owl:AllDisjointClasses ;
-    owl:members ( sj:Employer sj:Job sj:Location sj:Skill sj:WorkSchedule ) .
-
-[] a owl:AllDifferent ;
-    owl:distinctMembers ( sj:Communication sj:Teamwork sj:TimeManagement sj:CustomerService sj:CashHandling sj:FoodHygiene sj:Multitasking sj:ProblemSolving sj:PhysicalStamina sj:Numeracy ) .
-
-[] a owl:AllDifferent ;
-    owl:distinctMembers ( sj:EveningSchedule sj:WeekendSchedule sj:FlexibleSchedule ) .
-
-[] a owl:AllDifferent ;
-    owl:distinctMembers ( sj:BrewHouseCafe sj:NorthernThreads sj:HarbourKitchen ) .
-
-[] a owl:AllDifferent ;
-    owl:distinctMembers ( sj:Aberdeen sj:Dundee sj:Glasgow sj:Edinburgh ) .
-
+sj:DEL02 a sj:DeliveryDriver ;
+    sj:jobTitle "Delivery Rider" ;
+    sj:offeredBy sj:NorthernThreads ;
+    sj:hasSchedule sj:FlexibleSchedule ;
+    sj:locatedIn sj:Dundee ;
+    sj:requiresSkill sj:TimeManagement , sj:ProblemSolving , sj:PhysicalStamina ;
+    sj:hourlyPay "12"^^xsd:decimal ;
+    sj:hoursPerWeek "15"^^xsd:integer ;
+    sj:requiresExperience "false"^^xsd:boolean .
