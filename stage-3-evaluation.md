@@ -149,26 +149,43 @@ SELECT ?job ?title ?pay WHERE {
 ```sparql
 PREFIX sj: <http://example.org/studentjobs#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-SELECT ?skillName (COUNT(DISTINCT ?jobType) AS ?jobTypes) WHERE {
-  ?job a ?jobType ; sj:requiresSkill ?skill .
+SELECT ?skillName (COUNT(DISTINCT ?type) AS ?jobTypes) WHERE {
+  ?job a ?type ; sj:requiresSkill ?skill .
+  ?type rdfs:subClassOf sj:Job .
   ?skill rdfs:label ?skillName .
-  FILTER (?jobType != owl:NamedIndividual)
-} GROUP BY ?skillName ?skill HAVING (COUNT(DISTINCT ?jobType) > 1) ORDER BY DESC(?jobTypes)
+} GROUP BY ?skillName
+  HAVING (COUNT(DISTINCT ?type) > 1)
+  ORDER BY DESC(?jobTypes) ?skillName
 ```
 | skillName | jobTypes |
 |---|---|
-| Communication | 2 |
-| Customer service | 2 |
+| Communication | 3 |
+| Customer service | 3 |
+| Teamwork | 3 |
+| Time management | 3 |
+| Multitasking | 2 |
 | Physical stamina | 2 |
-| Teamwork | 2 |
-| Time management | 2 |
-*(5 rows)*
+*(6 rows)*
 
 ---
 
 ### CQ9 – Which jobs are student-friendly? (OWL-inferred)
 
-This query uses the inferred class `sj:StudentFriendlyJob`, which is defined by the OWL axiom: *a job with no prior experience required AND having an evening, weekend, or flexible schedule*. Because RDFlib does not perform DL tableau reasoning, this query returns 0 rows without the HermiT reasoner. After loading both TTL files in Protégé and running HermiT, the following 7 individuals are automatically classified into `StudentFriendlyJob`:
+This query uses the inferred class `sj:StudentFriendlyJob`, which is defined by the OWL axiom: *a job with no prior experience required AND having an evening, weekend, or flexible schedule*. Because RDFlib does not perform DL tableau reasoning, this query returns 0 rows without the HermiT reasoner. After loading both TTL files in Protégé and running HermiT, the following 7 individuals are automatically classified into `StudentFriendlyJob`.
+
+```sparql
+PREFIX sj: <http://example.org/studentjobs#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?job ?title ?schedule ?hourlyPay WHERE {
+  ?job a sj:StudentFriendlyJob ;
+       sj:jobTitle ?title ;
+       sj:hasSchedule ?schedUri ;
+       sj:hourlyPay ?hourlyPay .
+  ?schedUri rdfs:label ?schedule .
+} ORDER BY ?title
+```
+
+*Execution result:* 0 rows in RDFlib (no DL reasoner); 7 rows against the HermiT-inferred graph in Protégé (`stage-2/reasoner-classification.png`).
 
 | job | title | schedule | hourlyPay |
 |---|---|---|---|
@@ -187,11 +204,12 @@ This query uses the inferred class `sj:StudentFriendlyJob`, which is defined by 
 ### CQ10 – Which jobs can someone with a given skill set do?
 ```sparql
 PREFIX sj: <http://example.org/studentjobs#>
-SELECT ?job ?title WHERE {
-  ?job sj:jobTitle ?title .
+SELECT DISTINCT ?job ?title WHERE {
+  ?job sj:requiresSkill ?anySkill ;
+       sj:jobTitle ?title .
   FILTER NOT EXISTS {
-    ?job sj:requiresSkill ?skill .
-    FILTER (?skill NOT IN (sj:Communication, sj:Teamwork, sj:CustomerService))
+    ?job sj:requiresSkill ?other .
+    FILTER (?other NOT IN (sj:Communication, sj:Teamwork, sj:CustomerService, sj:TimeManagement, sj:Multitasking))
   }
 } ORDER BY ?job
 ```
@@ -212,9 +230,9 @@ PREFIX wd: <http://www.wikidata.org/entity/>
 PREFIX schema: <http://schema.org/>
 SELECT ?jobType ?wikidataItem ?externalDescription WHERE {
   VALUES (?jobType ?wikidataItem) {
-    (sj:Barista wd:Q108437)
-    (sj:Waiter wd:Q207471)
-    (sj:DeliveryDriver wd:Q15978716)
+    (sj:Barista wd:Q178816)
+    (sj:Waiter wd:Q157195)
+    (sj:DeliveryDriver wd:Q2961574)
   }
   SERVICE <https://query.wikidata.org/sparql> {
     ?wikidataItem schema:description ?externalDescription .
@@ -226,9 +244,9 @@ SELECT ?jobType ?wikidataItem ?externalDescription WHERE {
 
 | jobType | wikidataItem | externalDescription |
 |---|---|---|
-| Barista | wd:Q108437 | "person who prepares and serves espresso-based coffee drinks" |
-| DeliveryDriver | wd:Q15978716 | "person who delivers packages and goods" |
-| Waiter | wd:Q207471 | "food service worker at a restaurant" |
+| Barista | wd:Q178816 | "person, usually a coffeehouse employee, who prepares and serves espresso-based coffee drinks" |
+| DeliveryDriver | wd:Q2961574 | "person whose occupation is delivering items" |
+| Waiter | wd:Q157195 | "person who attends to customers by serving them food and drink" |
 
 *Note: This query requires a live internet connection. It is handled with error-tolerance in `run_queries.py` and confirmed working via the Wikidata SPARQL endpoint.*
 

@@ -15,10 +15,10 @@ Consistency verification: disjointness axiom (`owl:AllDisjointClasses`) on all t
 Evidence: screenshot at `stage-2/reasoner-classification.png`.
 
 ## External Alignment
-- `sj:Job` → `rdfs:seeAlso schema:JobPosting`
-- `sj:Skill` → `rdfs:seeAlso esco:Skill`
-- `sj:Employer` → `rdfs:seeAlso schema:Organization`
-- `sj:Location` → `rdfs:seeAlso schema:Place`
+Formal semantic alignments are defined directly in `stage-2/studentjobs.ttl` using `rdfs:subClassOf`, `rdfs:subPropertyOf`, and `skos:closeMatch`:
+- `sj:Job` $\sqsubseteq$ `schema:JobPosting`, `sj:Employer` $\sqsubseteq$ `schema:Organization`, `sj:Location` $\sqsubseteq$ `schema:Place`
+- `sj:Skill` $\sqsubseteq$ `esco:Skill` (`<http://data.europa.eu/esco/model#Skill>`)
+- Properties aligned to `schema:baseSalary`, `schema:title`, `schema:hiringOrganization`, and `schema:jobLocation`.
 
 ## Knowledge Graph Population
 The ETL script `stage-2/populate.py` reads `stage-2/data/jobs.csv` and writes validated RDF triples (10 job individuals, 10 skill individuals, 3 employer individuals, 4 location individuals) to `stage-2/knowledge-graph.ttl`. It also asserts `owl:AllDifferent` axioms for each group of individuals.

@@ -4,12 +4,15 @@
 > **Student:** Juhi Shah (Student ID: 2617188)
 > **Module Coordinator:** David Corsar
 > **Target Branch for Marking:** `main`
+> **GitHub repository:** https://github.com/Juhishah510/CMM304-Juhishah-
 
 ---
 
 > *GenAI Acknowledgment (Category 5: Full AI):* I acknowledge the use of Anthropic Claude (https://claude.ai) and Google Antigravity / Gemini to assist in completing this assessment — including conceptual brainstorming, formatting and editing Markdown reports, generating SVG architecture/conceptual diagrams, scaffolding OWL/Turtle syntax, and drafting Python/SPARQL/HTML code. All AI usage and human verification are transparently documented in [`reflective-statement.md`](reflective-statement.md).
 
-##  Executive Summary
+> **Word count:** 1,585 counted words across the five assessed Markdown reports (`stage-1-specification.md`, `stage-2-implementation.md`, `stage-3-evaluation.md`, `stage-4-webapp.md` and `reflective-statement.md`). Data dictionaries, SPARQL code blocks, tabular query outputs, source code and readme setup instructions are excluded as permitted by the brief.
+
+## 📌 Executive Summary
 
 This repository contains the complete, end-to-end coursework submission for **CMM304 Knowledge Modelling and Reasoning**. Grounded in a **Middle-Out** ontology engineering methodology, the project models student employment opportunities across Scotland (Aberdeen, Dundee, Edinburgh, and Glasgow), capturing vacancies, required skills/competencies, employer profiles, recurring shift schedules, and hourly pay.
 
@@ -40,7 +43,7 @@ flowchart TD
 ##  Repository Organization
 
 ```text
-cmm304-Juhishah/
+cmm304-student-jobs-kg-updated/
 │   readme.md               # Official assessment documentation (this file)
 │   system-workflow-diagram.svg
 │   requirements.txt        # Python dependencies (rdflib, SPARQLWrapper, Flask)
@@ -55,9 +58,11 @@ cmm304-Juhishah/
 ├── stage-2/
 │   ├── studentjobs.ttl
 │   ├── knowledge-graph.ttl
+│   ├── studentjobs-merged.ttl  # Combined schema + data for 1-click Protégé loading
 │   ├── populate.py
 │   ├── reasoner-classification.png
-│   └── ontology-diagram.svg
+│   ├── ontology-diagram.svg
+│   └── data/jobs.csv
 │
 ├── stage-3-evaluation.md
 ├── stage-3/
@@ -68,7 +73,8 @@ cmm304-Juhishah/
 │
 ├── stage-4-webapp.md
 ├── stage-4/
-│   └── app.py
+│   ├── app.py
+│   └── templates/           # index.html, add.html, edit.html
 └── view_ttl.py
 ```
 
@@ -106,11 +112,14 @@ All 13 competency queries should pass.
 ```bash
 python stage-4/app.py
 ```
-Open `http://127.0.0.1:5000` in a browser.
+Open `http://127.0.0.1:5000` in a browser. Use the UI to search, filter by city/schedule, add, edit and delete vacancies; every change is written back to `stage-2/knowledge-graph.ttl`.
+
+### 5. Verify DL reasoning in Protégé (optional but recommended)
+Open `stage-2/studentjobs-merged.ttl` in Protégé 5.5+, select **Reasoner → HermiT → Start reasoner**, then inspect the inferred members of `StudentFriendlyJob`, `MultiSkillJob` and `WeekendJob`.
 
 ---
 
-## Competency Questions Summary
+## 🎯 Competency Questions Summary
 
 | ID | Natural Language Competency Question | Type | Query File |
 |:---|:---|:---|:---|
@@ -130,7 +139,7 @@ Open `http://127.0.0.1:5000` in a browser.
 
 ---
 
-##  Metadata & Licence
+## 📜 Metadata & Licence
 * **Ontology IRI:** <http://example.org/studentjobs>
 * **Author:** Juhi Shah (Student ID: 2617188)
 * **Licence:** Creative Commons Attribution 4.0 International ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/))

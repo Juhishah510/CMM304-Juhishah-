@@ -1,14 +1,13 @@
 # Stage 1: Specification
 
 ## 1. Modelling and Knowledge Acquisition Strategy
-
-I adopted a **Middle-Out** ontology engineering approach for this domain. The core concepts — Job, Skill, Employer, WorkSchedule, and Location — are concrete and familiar from real student job adverts, making them a stable middle layer. Starting purely top-down would have introduced abstract upper classes that no competency question requires, adding unnecessary complexity. Starting purely bottom-up would have risked inconsistency across advert wording, requiring extensive normalisation without a guiding schema.
+I adopted a **Middle-Out** ontology engineering approach (Noy & McGuinness, 2001). The core concepts — Job, Skill, Employer, WorkSchedule, and Location — are concrete and familiar from UK student job adverts (Indeed UK; StudentJob UK), making them a stable middle layer. Starting purely top-down would have introduced abstract upper classes that no competency question requires, adding unnecessary complexity. Starting purely bottom-up would have risked inconsistency across advert wording, requiring extensive normalisation without a guiding schema.
 
 **How I applied it:**
 
-1. **Acquire.** I collected 10 student job adverts from Scottish employers' careers pages, recording URLs and access dates. The CSV (`stage-2/data/jobs.csv`) contains these records.
-2. **Extract and normalise.** Raw terms were merged: "good interpersonal skills" and "customer communication" → `Communication`; "till operations" → `CashHandling`; "thriving in peak lunch rushes" → `Multitasking`.
-3. **Generalise upward.** Titles were grouped into types (Barista, RetailAssistant, KitchenAssistant, Waiter, DeliveryDriver) under `Job`, aligned to `schema:JobPosting`.
+1. **Acquire.** I analysed 10 student part-time job adverts from Scottish employers' careers pages and UK job boards (Indeed UK, StudentJob UK), recording source terms and pay/hour norms aligned with UK student employment guidelines (UK Government, 2025). The CSV (`stage-2/data/jobs.csv`) contains these structured records.
+2. **Extract and normalise.** Raw terms were merged and mapped to canonical competencies defined in the European **ESCO** skill taxonomy (European Commission, 2023): "good interpersonal skills" and "customer communication" → `Communication`; "till operations" → `CashHandling`; "thriving in peak lunch rushes" → `Multitasking`.
+3. **Generalise upward.** Job titles were grouped into five occupational roles grounded in the UK **Standard Occupational Classification (SOC 2020)** (ONS, 2020) — `Barista`, `RetailAssistant`, `KitchenAssistant`, `Waiter`, and `DeliveryDriver` — under `Job`, aligned upward to `schema:JobPosting` (Schema.org, 2024).
 4. **Decompose downward.** Vacancies (individuals) were separated from job types (classes); skill levels (Essential/Desirable) were simplified to direct `requiresSkill` after reviewing CQs.
 5. **Validate.** Each concept was tested against all 13 competency questions; unused concepts were removed.
 
@@ -88,4 +87,14 @@ classDiagram
 
 - **N-ary relation pattern** (optional) for recording whether a skill is essential or desirable — omitted as only 2 of 10 adverts distinguished skill levels explicitly.
 - **schema.org** (`schema:JobPosting`, `schema:Organization`, `schema:Place`) — web interoperability.
-- **ESCO** (`esco:Skill`) — European labour-market skill taxonomy. Alignment via `rdfs:seeAlso` rather than strict `owl:equivalentClass`.
+- **ESCO** (`esco:Skill`) — European labour-market skill taxonomy. Alignment via `rdfs:subClassOf` and `skos:closeMatch` in `stage-2/studentjobs.ttl`.
+
+---
+
+## References
+*(Excluded from word count per RGU Assessment Policy)*
+- European Commission (2023) *ESCO: European Skills, Competences, Qualifications and Occupations*. Available at: https://esco.ec.europa.eu/
+- Noy, N.F. and McGuinness, D.L. (2001) *Ontology Development 101: A Guide to Creating Your First Ontology*. Stanford Knowledge Systems Laboratory Technical Report KSL-01-05.
+- Office for National Statistics (ONS) (2020) *Standard Occupational Classification (SOC 2020)*. Available at: https://www.ons.gov.uk/
+- Schema.org (2024) *JobPosting, Organization, and Place Schemas*. Available at: https://schema.org/
+- UK Government (2025) *National Minimum Wage and National Living Wage Rates / Student Part-Time Employment*. Available at: https://www.gov.uk/national-minimum-wage-rates
